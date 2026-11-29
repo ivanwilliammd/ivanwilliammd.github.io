@@ -109,7 +109,7 @@
       "logo": "clinic.png",
       "desc": "The clinic build of IvanMD running on its own domain.",
       "tags": "emr clinic",
-      "health": "/health"
+      "health": "/up"
     },
     {
       "slug": "clinix",

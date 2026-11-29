@@ -5,8 +5,10 @@ The case that earned this file: five Laravel services declare `/up`, answer 200 
 framework's own health page, and were recorded as `verified: false` — the monitor could not
 tell that page from an HTML landing page. Both directions are asserted here.
 """
+import ast
 import os
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import uptime  # noqa: E402
@@ -37,7 +39,16 @@ def main():
             failed += 1
             print(f"FAIL {name}: verify({code}) -> ({got_ok}, {got_status!r}), "
                   f"want ({want_ok}, {want_status!r})")
-    print(f"cases: {len(CASES)}, failed: {failed}")
+    # The duplicate-definition case: `verify` was pasted into this module twice, so the copy with
+    # the type annotation was dead and Python ran the second, staler one. A silent shadow like that
+    # is invisible to every assertion above, because both copies agreed.
+    tree = ast.parse(Path(uptime.__file__).read_text(encoding="utf-8"))
+    names = [n.name for n in tree.body if isinstance(n, ast.FunctionDef)]
+    dupes = sorted({n for n in names if names.count(n) > 1})
+    if dupes:
+        failed += 1
+        print(f"FAIL duplicate top-level definitions: {dupes}")
+    print(f"cases: {len(CASES) + 1}, failed: {failed}")
     return 1 if failed else 0
 
 

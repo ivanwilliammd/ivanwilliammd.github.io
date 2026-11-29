@@ -110,29 +110,6 @@ def verify(code: int, body: str) -> tuple[bool, str | None]:
     return False, None
 
 
-def verify(code: int, body: str):
-    """(verified, app_status) from one response. Pure, so the self-check needs no network.
-
-    Three contracts count as the app speaking for itself:
-      JSON `status`      - the shape most of these services answer
-      JSON `status_code` - FastAPI style (iderare /health)
-      Laravel `/up`      - 200 + "Application up"; it answers 500 the moment a health check fails
-    Anything else, an HTML landing page included, is merely reachable.
-    """
-    try:
-        payload = json.loads(body)
-    except Exception:
-        payload = None
-    if isinstance(payload, dict):
-        if "status" in payload:
-            return True, str(payload.get("status"))
-        if "status_code" in payload:
-            return True, str(payload.get("status_code"))
-    if code == 200 and LARAVEL_UP in body.lower():
-        return True, "up"
-    return False, None
-
-
 def main() -> int:
     with open(SERVICES, encoding="utf-8") as fh:
         services = json.load(fh)["services"]
