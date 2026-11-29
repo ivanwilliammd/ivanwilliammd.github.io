@@ -35,6 +35,11 @@ fi
 
 python3 scripts/uptime.py >/dev/null
 
+# Heartbeat: prove this host is alive from a watcher that is not on this host. The
+# workflow reads data/vps-heartbeat.json and fails when it is >3 h old, so a dead VPS turns
+# into a red run instead of a status page nobody is watching.
+python3 scripts/heartbeat.py --write >/dev/null
+
 # Alert on a health flip before the commit cadence below can swallow it: a service that
 # dies at 03:00 must not wait for the hourly status commit to be noticed. State lives in
 # .git/ (untracked, survives the reset above), so both writers agree who was told last.
@@ -65,7 +70,7 @@ if [ "$berubah" != "ya" ] && [ "$lewat" -lt 3600 ]; then
 	exit 0
 fi
 
-git add status.json data/history.json
+git add status.json data/history.json data/vps-heartbeat.json
 git -c user.name="uptime-bot" -c user.email="uptime-bot@users.noreply.github.com" \
 	commit --quiet -m "uptime: refresh status (vps)"
 git push --quiet origin master

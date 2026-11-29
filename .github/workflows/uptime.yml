@@ -35,3 +35,11 @@ jobs:
           git add status.json data/history.json
           git commit -m "uptime: refresh status"
           git push
+
+      # Watcher that is not on the VPS: uptime-cron.sh writes data/vps-heartbeat.json on every
+      # run, so a heartbeat older than 3 h means the probe host itself is gone. The job goes red,
+      # and a failed scheduled workflow is what GitHub tells Ivan about -- the VPS cannot tell
+      # anyone it died. Honest ceiling: `schedule` here fires every ~3-7 h, so detection is hours
+      # late; a chat message instead needs TELEGRAM_BOT_TOKEN as a repo secret (Ivan's call).
+      - name: Check VPS heartbeat
+        run: python3 scripts/heartbeat.py

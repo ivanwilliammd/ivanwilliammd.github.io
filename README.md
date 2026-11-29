@@ -31,8 +31,11 @@ meant to be scanned, not read.
 
 ## Uptime API
 
-`status.json` is a static JSON endpoint regenerated every 15 minutes by
-[`.github/workflows/uptime.yml`](.github/workflows/uptime.yml):
+`status.json` is a static JSON endpoint regenerated every 15 minutes by the VPS cron
+(`scripts/uptime-cron.sh`); [`.github/workflows/uptime.yml`](.github/workflows/uptime.yml) is the
+best-effort safety net. That cron also writes `data/vps-heartbeat.json`, and the workflow fails
+when it is older than 3 h — a dead probe host is a red run, not a frozen page
+(`scripts/heartbeat.py`).
 
 ```json
 {
