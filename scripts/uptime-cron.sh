@@ -35,6 +35,15 @@ fi
 
 python3 scripts/uptime.py >/dev/null
 
+# Alert on a health flip before the commit cadence below can swallow it: a service that
+# dies at 03:00 must not wait for the hourly status commit to be noticed. State lives in
+# .git/ (untracked, survives the reset above), so both writers agree who was told last.
+python3 scripts/alert.py status.json .git/uptime-alert-state.json --send || {
+	rc=$?
+	# rc 2 = no Telegram credential. The state did not advance, so the next run retries.
+	echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] alert rc=$rc"
+}
+
 if git diff --quiet -- status.json data/history.json; then
 	exit 0
 fi
