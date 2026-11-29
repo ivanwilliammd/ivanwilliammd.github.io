@@ -219,7 +219,7 @@
       "logo": null,
       "desc": "FHIR Indonesia Implementation Guide (ID Core) — SATUSEHAT profiles published from FSH through CI. Community standard, open contribution.",
       "tags": "fhir satusehat ig standards",
-      "health": "/"
+      "health": null
     }
   ]
 }

@@ -36,6 +36,11 @@ COLD_WAIT = 8               # 8 + 16 + 24 detik ≈ 48 detik, cukup untuk bangun
 KEEP = 672          # 672 sampel x 15 menit = 7 hari
 DAY_SAMPLES = 96    # 24 jam
 UA = "Mozilla/5.0 (compatible; ivanwilliammd-uptime/1.0)"
+# Laravel's own health endpoint (`withRouting(health: '/up')`) answers 200 with an HTML
+# page naming "Application up", and 500 once a registered health check fails. That page is
+# the framework's contract, not a landing page, so it counts as proof of health.
+LARAVEL_UP = "application up"
+BODY_BYTES = 4096  # the Laravel marker sits ~1.5 KB into that page
 
 
 def _sekali(url: str) -> tuple[int, int, str]:
@@ -47,11 +52,11 @@ def _sekali(url: str) -> tuple[int, int, str]:
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
             code = resp.status
-            body = resp.read(2048).decode("utf-8", "replace")
+            body = resp.read(BODY_BYTES).decode("utf-8", "replace")
     except urllib.error.HTTPError as err:
         code = err.code
         try:
-            body = err.read(2048).decode("utf-8", "replace")
+            body = err.read(BODY_BYTES).decode("utf-8", "replace")
         except Exception:
             body = ""
     except Exception:
@@ -82,6 +87,52 @@ def uptime(series: list, window: int | None) -> float | None:
     return round(100.0 * sum(1 for s in samples if s[1]) / len(samples), 2)
 
 
+def verify(code: int, body: str) -> tuple[bool, str | None]:
+    """(verified, app_status) from one response. Pure, so the self-check needs no network.
+
+    Three contracts count as the app speaking for itself:
+      JSON `status`      — the shape most of these services answer
+      JSON `status_code` — FastAPI style (iderare /health)
+      Laravel `/up`      — 200 + "Application up" (500 the moment a health check fails)
+    Anything else, an HTML landing page included, is only reachable.
+    """
+    try:
+        payload = json.loads(body)
+    except Exception:
+        payload = None
+    if isinstance(payload, dict):
+        if "status" in payload:
+            return True, str(payload.get("status"))
+        if "status_code" in payload:
+            return True, str(payload.get("status_code"))
+    if code == 200 and LARAVEL_UP in body.lower():
+        return True, "up"
+    return False, None
+
+
+def verify(code: int, body: str):
+    """(verified, app_status) from one response. Pure, so the self-check needs no network.
+
+    Three contracts count as the app speaking for itself:
+      JSON `status`      - the shape most of these services answer
+      JSON `status_code` - FastAPI style (iderare /health)
+      Laravel `/up`      - 200 + "Application up"; it answers 500 the moment a health check fails
+    Anything else, an HTML landing page included, is merely reachable.
+    """
+    try:
+        payload = json.loads(body)
+    except Exception:
+        payload = None
+    if isinstance(payload, dict):
+        if "status" in payload:
+            return True, str(payload.get("status"))
+        if "status_code" in payload:
+            return True, str(payload.get("status_code"))
+    if code == 200 and LARAVEL_UP in body.lower():
+        return True, "up"
+    return False, None
+
+
 def main() -> int:
     with open(SERVICES, encoding="utf-8") as fh:
         services = json.load(fh)["services"]
@@ -106,22 +157,8 @@ def main() -> int:
             code, ms, body, bangun = probe(svc["url"])
             checked = svc["url"]
 
-        # Health yang benar menjawab JSON berisi "status". HTML 200 (halaman fallback)
-        # tidak dihitung sebagai bukti sehat — hanya reachable.
-        verified = False
-        app_status = None
-        try:
-            payload = json.loads(body)
-            if isinstance(payload, dict) and "status" in payload:
-                verified = True
-                app_status = str(payload.get("status"))
-            elif isinstance(payload, dict) and "status_code" in payload:
-                # Gaya FastAPI (iderare /health): {"status_code":200,"detail":"..."}.
-                # Kode di dalam badan lebih tepercaya daripada kode HTTP halaman.
-                verified = True
-                app_status = str(payload.get("status_code"))
-        except Exception:
-            pass
+        # Only a health contract counts as the app speaking; see verify().
+        verified, app_status = verify(code, body)
 
         BAD_WORDS = ("down", "degraded", "error", "fail", "unhealthy", "offline")
         bad_reported = bool(app_status) and any(w in app_status.lower() for w in BAD_WORDS)
