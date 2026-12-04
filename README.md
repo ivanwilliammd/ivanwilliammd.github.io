@@ -72,3 +72,7 @@ the request. It is a reachability hint, not uptime monitoring; real uptime lives
 - Portfolio: **https://ivanwilliamharsono.com**.
 - Pages serves this repository from the default branch; there is no CI step to wait for.
 - Licence: MIT for the code. Logos belong to their respective services.
+
+## Stack
+
+- Static / scripted repository
