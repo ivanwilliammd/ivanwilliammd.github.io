@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:15:27Z",
+  "generated_at": "2026-12-09T00:47:59Z",
   "checked": 22,
   "up": 22,
   "services": [
@@ -12,11 +12,11 @@
       "verified": true,
       "app_status": "up",
       "code": 200,
-      "latency_ms": 2010,
+      "latency_ms": 2868,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "wish",
@@ -27,11 +27,11 @@
       "verified": false,
       "app_status": null,
       "code": 200,
-      "latency_ms": 494,
+      "latency_ms": 536,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "idxstock",
@@ -42,11 +42,11 @@
       "verified": true,
       "app_status": "Server is online",
       "code": 200,
-      "latency_ms": 4085,
+      "latency_ms": 9348,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "claim",
@@ -57,11 +57,11 @@
       "verified": true,
       "app_status": "up",
       "code": 200,
-      "latency_ms": 2259,
+      "latency_ms": 4667,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "terminology",
@@ -72,11 +72,11 @@
       "verified": true,
       "app_status": "up",
       "code": 200,
-      "latency_ms": 910,
+      "latency_ms": 2644,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "fusion",
@@ -87,11 +87,11 @@
       "verified": true,
       "app_status": "ok",
       "code": 200,
-      "latency_ms": 3935,
+      "latency_ms": 7666,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "transformer",
@@ -102,11 +102,11 @@
       "verified": true,
       "app_status": "ok",
       "code": 200,
-      "latency_ms": 1151,
+      "latency_ms": 1255,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 99.51,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "auth",
@@ -117,11 +117,11 @@
       "verified": true,
       "app_status": "ok",
       "code": 200,
-      "latency_ms": 5526,
+      "latency_ms": 8371,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "cms",
@@ -132,11 +132,11 @@
       "verified": true,
       "app_status": "up",
       "code": 200,
-      "latency_ms": 3618,
+      "latency_ms": 5820,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "ivanmd",
@@ -147,11 +147,11 @@
       "verified": false,
       "app_status": null,
       "code": 200,
-      "latency_ms": 169,
+      "latency_ms": 145,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "clinic",
@@ -162,11 +162,11 @@
       "verified": true,
       "app_status": "up",
       "code": 200,
-      "latency_ms": 3436,
+      "latency_ms": 7175,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "clinix",
@@ -177,11 +177,11 @@
       "verified": true,
       "app_status": "ok",
       "code": 200,
-      "latency_ms": 4390,
+      "latency_ms": 6465,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "spectra",
@@ -192,11 +192,11 @@
       "verified": true,
       "app_status": "ok",
       "code": 200,
-      "latency_ms": 2788,
+      "latency_ms": 6286,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "pay",
@@ -207,11 +207,11 @@
       "verified": true,
       "app_status": "ok",
       "code": 200,
-      "latency_ms": 2692,
+      "latency_ms": 5074,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "link",
@@ -222,11 +222,11 @@
       "verified": false,
       "app_status": null,
       "code": 200,
-      "latency_ms": 9144,
+      "latency_ms": 5661,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "idi",
@@ -237,11 +237,11 @@
       "verified": false,
       "app_status": null,
       "code": 200,
-      "latency_ms": 956,
+      "latency_ms": 509,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "risingstar",
@@ -252,11 +252,11 @@
       "verified": false,
       "app_status": null,
       "code": 200,
-      "latency_ms": 5433,
+      "latency_ms": 5203,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "portfolio",
@@ -267,11 +267,11 @@
       "verified": false,
       "app_status": null,
       "code": 200,
-      "latency_ms": 6236,
+      "latency_ms": 4963,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 611
+      "samples": 612
     },
     {
       "slug": "meditechku",
@@ -282,11 +282,11 @@
       "verified": false,
       "app_status": null,
       "code": 200,
-      "latency_ms": 7984,
+      "latency_ms": 5245,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 602
+      "samples": 603
     },
     {
       "slug": "cms-meditechku",
@@ -297,11 +297,11 @@
       "verified": true,
       "app_status": "up",
       "code": 200,
-      "latency_ms": 4845,
+      "latency_ms": 3459,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 602
+      "samples": 603
     },
     {
       "slug": "iderare",
@@ -312,11 +312,11 @@
       "verified": true,
       "app_status": "200",
       "code": 200,
-      "latency_ms": 254,
+      "latency_ms": 223,
       "cold_start": false,
       "uptime_24h": 98.96,
-      "uptime_7d": 91.36,
-      "samples": 602
+      "uptime_7d": 91.38,
+      "samples": 603
     },
     {
       "slug": "fhir-ig",
@@ -327,11 +327,11 @@
       "verified": false,
       "app_status": null,
       "code": 200,
-      "latency_ms": 648,
+      "latency_ms": 769,
       "cold_start": false,
       "uptime_24h": 100.0,
       "uptime_7d": 100.0,
-      "samples": 596
+      "samples": 597
     }
   ]
 }
