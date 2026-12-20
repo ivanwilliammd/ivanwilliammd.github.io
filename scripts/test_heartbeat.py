@@ -78,13 +78,18 @@ ok, why = hb.verdict(disk, NOW, AGE)
 check("fresh write reads fresh", ok, why)
 
 # 8. main() end to end: missing file rc 1, stale file rc 1, fresh file rc 0.
+# main() reads the wall clock, so the fresh fixture must be stamped with it too: the NOW
+# fixture above went stale three weeks after it was written and this case failed for that
+# reason alone. The verdict maths stays clock-free on the fixed NOW.
 missing = os.path.join(d, "absent.json")
 check("missing file rc 1", hb.main(["--path", missing]) == 1)
 stale = os.path.join(d, "stale.json")
 with open(stale, "w", encoding="utf-8") as fh:
     json.dump(at(400), fh)
 check("stale file rc 1", hb.main(["--path", stale, "--max-age", "3"]) == 1)
-check("fresh file rc 0", hb.main(["--path", path, "--max-age", "3"]) == 0)
+fresh = os.path.join(d, "fresh.json")
+hb.write(fresh)
+check("fresh file rc 0", hb.main(["--path", fresh, "--max-age", "3"]) == 0)
 
 print(f"cases: {CASES}, failed: {len(FAILED)}")
 for f in FAILED:

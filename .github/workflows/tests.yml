@@ -1,0 +1,33 @@
+name: Tests
+
+# Tiga self-check di scripts/ (uptime, alert, heartbeat) dijalankan pada setiap push dan PR.
+# Sebelum ini tidak ada gate yang menjalankannya, dan test_heartbeat sudah merah berminggu-minggu:
+# fixture "fresh file" memakai jam tetap 2026-11-29 sedangkan main() membaca jam dinding.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selfchecks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run self-checks
+        run: |
+          python3 scripts/test_uptime.py
+          python3 scripts/test_alert.py
+          python3 scripts/test_heartbeat.py
