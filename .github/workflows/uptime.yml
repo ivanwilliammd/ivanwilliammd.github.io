@@ -1,11 +1,11 @@
 name: Uptime
 
-# Ping setiap layanan tiap 15 menit dan tulis status.json + data/history.json.
+# Ping setiap layanan tiap jam dan tulis status.json + data/history.json.
 # Halaman pit stop membaca status.json itu; tidak ada server tambahan.
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
