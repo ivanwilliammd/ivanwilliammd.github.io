@@ -202,16 +202,6 @@
       "health": "/up"
     },
     {
-      "slug": "iderare",
-      "name": "IDeRare Pheno",
-      "url": "https://iderare.ivanwilliamharsono.com",
-      "cat": "Interoperability",
-      "logo": null,
-      "desc": "FHIR resource parser for rare-disease phenotyping (FastAPI).",
-      "tags": "fhir rare disease api",
-      "health": "/health"
-    },
-    {
       "slug": "fhir-ig",
       "name": "FHIR Indonesia IG",
       "url": "https://ig.fhir-indonesia.org",
